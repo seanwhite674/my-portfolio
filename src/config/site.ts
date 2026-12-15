@@ -1,7 +1,7 @@
 import type { SiteConfig, ThemeConfig, SettingsConfig, UmamiAnalyticsConfig, AnalyticsConfig } from "../types";
 
 export const SITE: SiteConfig = {
-    website: "https://seanwhite674.github.io/my-portfolio/",
+    website: "https://seanwhite674.github.io/",
     author: "Seán White",
     desc: "Personal academic website of Seán White, PhD student in the StatML CDT at Imperial College London and the University of Oxford.",
     title: "Seán White",
@@ -20,7 +20,7 @@ export const THEME_CONFIG: ThemeConfig = {
 export const SETTINGS: SettingsConfig = {
     showTagsInNavbar: true,
     showRSSInFooter: true,
-    addDevToolsInProduction: true,
+    addDevToolsInProduction: false,
 };
 
 const umami: UmamiAnalyticsConfig = {

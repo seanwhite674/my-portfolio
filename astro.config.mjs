@@ -25,10 +25,10 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  // GitHub Pages project site: https://seanwhite674.github.io/my-portfolio/
-  // If you move to a custom domain or a <user>.github.io repo, set base to '/'.
+  // GitHub Pages user site: https://seanwhite674.github.io/
+  // (If the site ever moves to a sub-path, e.g. a repo named my-portfolio, set base to '/my-portfolio'.)
   site: 'https://seanwhite674.github.io',
-  base: '/my-portfolio',
+  base: '/',
   integrations: [
     sitemap({
       filter: (page) =>

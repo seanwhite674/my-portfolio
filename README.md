@@ -1,6 +1,6 @@
 # Seán White
 
-Source for my personal academic website: **https://seanwhite674.github.io/my-portfolio/**
+Source for my personal academic website: **https://seanwhite674.github.io/**
 
 I'm a PhD student in the StatML CDT at Imperial College London and the University of Oxford.
 
@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Then open **http://localhost:4321/my-portfolio/**. Pages reload as you save.
+Then open **http://localhost:4321/**. Pages reload as you save.
 
 | Command | What it does |
 | :--- | :--- |
@@ -27,7 +27,7 @@ Then open **http://localhost:4321/my-portfolio/**. Pages reload as you save.
 
 Pushing to `main` builds and publishes the site to GitHub Pages automatically (see [.github/workflows/deploy.yml](.github/workflows/deploy.yml)).
 
-The site lives under `/my-portfolio/`, set by `base` in [astro.config.mjs](astro.config.mjs). If it moves to a custom domain, change `base` to `'/'`; internal links adjust automatically.
+The site is served from the root of `seanwhite674.github.io` (`base: '/'` in [astro.config.mjs](astro.config.mjs)). Internal links are built with `withBase()`, so if the site ever moves to a sub-path, changing `base` is all that is needed.
 
 ## Where to edit things
 
