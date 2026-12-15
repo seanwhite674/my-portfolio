@@ -1,11 +1,11 @@
 import type { SiteConfig, ThemeConfig, SettingsConfig, UmamiAnalyticsConfig, AnalyticsConfig } from "../types";
 
 export const SITE: SiteConfig = {
-    website: "https://shannon.github.io/academic-portfolio-astro/",
-    author: "Claude Shannon",
-    desc: "Personal academic portfolio and blog of Claude Shannon, Father of Information Theory.",
-    title: "Claude Shannon",
-    ogImage: "shannon.webp",
+    website: "https://seanwhite674.github.io/my-portfolio/",
+    author: "Seán White",
+    desc: "Personal academic website of Seán White, PhD student in the StatML CDT at Imperial College London and the University of Oxford.",
+    title: "Seán White",
+    ogImage: "avatar.jpg", // preview image when a link to the site is shared (file in public/)
     postPerPage: 5,
     favicon: "/favicon.svg",
     lang: "en",

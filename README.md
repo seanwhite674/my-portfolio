@@ -1,120 +1,66 @@
-# 🎓 Academic Portfolio Astro
+# Seán White
 
-[![Astro](https://img.shields.io/badge/ASTRO-FF5D01?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
-[![Tailwind](https://img.shields.io/badge/TAILWIND-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![License](https://img.shields.io/badge/MIT-44CC11?style=for-the-badge)](https://opensource.org/license/mit)
+Source for my personal academic website: **https://seanwhite674.github.io/my-portfolio/**
 
-![Page Screenshot](public/main_page.jpg)
+I'm a PhD student in the StatML CDT at Imperial College London and the University of Oxford.
 
-A fast, minimalist, and highly customizable Astro template designed specifically for researchers, professors, PhD students, and academics. 
+Built with [Astro](https://astro.build/) from the [Academic Portfolio Astro](https://github.com/rubzip/academic-portfolio-astro) template by Rubén Gijón (MIT licence).
 
-Strongly inspired by [Academic Pages](https://github.com/academicpages/academicpages.github.io) and [AstroPaper](https://github.com/satnaing/astro-paper), this template prioritizes content readability, SEO discoverability, and ease of configuration without touching the UI code.
+## Running locally
 
-> 🌟 **[View the Live Demo](https://astro-academics-page.vercel.app/)**
+Requires Node.js 22.12 or newer.
 
-## ✨ Features
-
-- **Markdown-Driven Collections:** Easily manage your `Bio`, `Blog`, `Publications`, `Projects`, `Talks`, `CV`, and `Teaching` experience purely through `.md` files, **no programming knowledge required**.
-- **Academic Standard Support:** Out-of-the-box $\LaTeX$ rendering support via `remark-math`/`rehype-katex`.
-- **Extensive Theming System:** Built-in Light/Dark mode toggle with a highly customizable underlying design system and several preset color palettes.
-- **Toggleable Sections:** Don't need a "Talks" or "Teaching" section? Disable them globally with a single boolean flag in your config.
-- **Peak Performance:** Built with Astro and Tailwind CSS v4 (via `@tailwindcss/vite`), yielding near-perfect Lighthouse scores and minimal client-side JavaScript.
-- **Analytics:** Includes native configuration options for self-hosted Umami analytics (`umami.websiteId`), as well as GA4 support (`ga4Id`).
-- **Two-Column Architecture:** Optimized layout with a sticky left profile sidebar and a scrollable main content area.
-
-## 🚀 Getting Started
-
-### 1. Bootstrap the Repository
-
-**Via GitHub CLI (Recommended):**
-```bash
-gh repo create my-portfolio --template="rubzip/academic-portfolio-astro" --clone
-cd my-portfolio
-```
-
-**Via Standard Git:**
-```bash
-git clone https://github.com/rubzip/academic-portfolio-astro.git my-portfolio
-cd my-portfolio
-```
-
-### 2. Install Dependencies
-This project uses Node.js (requires **Node.js >= 22.12.0**).
 ```bash
 npm install
-```
-
-### 3. Start Development Server
-```bash
 npm run dev
 ```
-Your local server will start at `http://localhost:4321`.
 
-## 📂 Architecture & Structure
+Then open **http://localhost:4321/my-portfolio/**. Pages reload as you save.
 
-This project follows a centralized configuration architecture and is driven entirely by Markdown/MDX content.
-
-```text
-/
-├── public/                 # Static assets (images, favicon, robots.txt)
-├── src/
-│   ├── assets/             # Global icons (`icons.ts`)
-│   ├── components/         # Reusable Astro UI components (Tailwind classes used for styling)
-│   ├── config/             # ⚙️ ALL GLOBAL CONFIGURATION LIVES HERE
-│   │   ├── site.ts         # Meta details & Analytics (SITE, THEME_CONFIG, SETTINGS)
-│   │   ├── pages.ts        # Enable/Disable sections & subtitles (PAGES)
-│   │   ├── themes.ts       # Color palettes
-│   │   ├── navigation.ts   # Navbar links (NAV_LINKS)
-│   │   └── social.ts       # Social media links (SOCIALS)
-│   ├── content/            # 📝 ALL MARKDOWN CONTENT LIVES HERE
-│   │   ├── bio.md
-│   │   ├── cv.md
-│   │   ├── posts/
-│   │   ├── projects/
-│   │   ├── publications/
-│   │   ├── talks/
-│   │   └── teaching/
-│   ├── layouts/            # Page layout wrappers
-│   ├── pages/              # Astro routing
-│   ├── styles/             # Global CSS (`global.css` - Theme colors, base styles)
-│   └── types/              # TypeScript interfaces (content, display, config, themes)
-└── content.config.ts       # Zod schemas for all markdown collections
-```
-
-## 📖 Documentation & Setup
-
-For a comprehensive, step-by-step guide on how to configure your site, modify the design, and write new content, please refer to the dedicated setup post included in this template:
-
-**👉 [Setting up Your Academic Portfolio](src/content/posts/setting-up-portfolio.md)**
-
-
-## 📋 Configuration
-
-All configuration is managed centrally in the `src/config` directory. Modify these files to personalize your portfolio without touching any UI code:
-
-| File | Purpose |
+| Command | What it does |
 | :--- | :--- |
-| [`pages.ts`](src/config/pages.ts) | Enable/disable entire sections (e.g., `talks`, `teaching`) and set page subtitles. |
-| [`themes.ts`](src/config/themes.ts) | Define and manage all color palettes. Use `THEME_CONFIG` in `site.ts` to apply. |
-| [`site.ts`](src/config/site.ts) | Manage metadata, analytics keys (Umami/GA4), and critical file paths. |
-| [`navigation.ts`](src/config/navigation.ts) | Define the primary navigation bar links. |
-| [`social.ts`](src/config/social.ts) | Configure social media links appearing in the footer and header. |
+| `npm run dev` | Local development server |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the production build locally |
 
+## Deploying
 
-## 🛠️ Build Commands
+Pushing to `main` builds and publishes the site to GitHub Pages automatically (see [.github/workflows/deploy.yml](.github/workflows/deploy.yml)).
 
-All standard build commands run through `npm`:
+The site lives under `/my-portfolio/`, set by `base` in [astro.config.mjs](astro.config.mjs). If it moves to a custom domain, change `base` to `'/'`; internal links adjust automatically.
 
-| Command | Action |
+## Where to edit things
+
+All content is Markdown in [src/content/](src/content/); settings are in [src/config/](src/config/).
+
+| To change… | Edit |
 | :--- | :--- |
-| `npm run dev` | Starts the local development server on `localhost:4321` |
-| `npm run build` | Builds your project for production output into `./dist/` |
-| `npm run preview` | Previews your production build locally |
-| `npm run format` | Runs Prettier on all files to format code |
+| About page and sidebar (name, photo, short bio) | [src/content/bio.md](src/content/bio.md) |
+| CV page (experience, education, skills) | [src/content/cv.md](src/content/cv.md) |
+| Teaching | [src/content/teaching/](src/content/teaching/) (one file per course) |
+| Projects | [src/content/projects/](src/content/projects/) |
+| Blog posts | [src/content/posts/](src/content/posts/) |
+| Publications and talks | [src/content/publications/](src/content/publications/), [src/content/talks/](src/content/talks/) |
+| Sidebar links (GitHub, email, ORCID, LinkedIn…) | [src/config/social.ts](src/config/social.ts) |
+| Site name, description, footer name | [src/config/site.ts](src/config/site.ts) |
+| Page headings, and showing or hiding a section | [src/config/pages.ts](src/config/pages.ts) |
+| Navbar labels | [src/config/navigation.ts](src/config/navigation.ts) |
+| Profile photo | replace [public/avatar.jpg](public/avatar.jpg) |
 
-## 🤝 Contributing & License
+### Adding an entry
 
-Contributions, issues, and feature requests are always welcome! Feel free to check the [issues page](https://github.com/rubzip/academic-portfolio-astro/issues).
+Each content folder has a `_template.md`. Copy it to a new file **without** the leading `_` (e.g. `my-project.md`), fill it in, and it appears on the site. The file name becomes the page URL. Files starting with `_` are ignored.
 
-This project is licensed under the **MIT License** - see the `LICENSE` file for details.
+Markdown supports LaTeX maths (`$...$` and `$$...$$`) and syntax-highlighted code blocks.
+
+### Showing or hiding a section
+
+Publications and Talks are currently hidden. To turn one on, add an entry and set `isActive: true` for it in [src/config/pages.ts](src/config/pages.ts). The navbar tab, pages, tags, RSS feed and sitemap all follow that switch.
+
+### Troubleshooting
+
+If a deleted post or page still shows up locally, Astro's content cache is stale: delete `.astro/data-store.json` and restart `npm run dev`. The deployed site always builds fresh.
+
+## Licence
+
+The site template is © Rubén Gijón, under the MIT licence; see [LICENSE](LICENSE). The written content and images are my own.
