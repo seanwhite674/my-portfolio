@@ -1,13 +1,32 @@
 import { getCollection } from 'astro:content';
+import { PAGES } from '../config';
+
+type TaggedCollection = 'publications' | 'talks' | 'projects' | 'posts' | 'teaching';
+
+// Which PAGES entry switches each collection on or off.
+const PAGE_KEY: Record<TaggedCollection, keyof typeof PAGES> = {
+    publications: 'publications',
+    talks: 'talks',
+    projects: 'projects',
+    posts: 'blog',
+    teaching: 'teaching',
+};
+
+/** Entries from every collection whose section is turned on in PAGES. */
+async function getActiveEntries() {
+    const enabled = (Object.keys(PAGE_KEY) as TaggedCollection[])
+        .filter((c) => PAGES[PAGE_KEY[c]]?.isActive !== false);
+
+    const groups = await Promise.all(
+        enabled.map(async (collection) =>
+            (await getCollection(collection)).map((e) => ({ ...e, collection })),
+        ),
+    );
+    return groups.flat();
+}
 
 export async function getAllTags() {
-    const publications = await getCollection('publications');
-    const talks = await getCollection('talks');
-    const projects = await getCollection('projects');
-    const posts = await getCollection('posts');
-    const teaching = await getCollection('teaching');
-
-    const allEntries = [...publications, ...talks, ...projects, ...posts, ...teaching];
+    const allEntries = await getActiveEntries();
     const tags: Record<string, number> = {};
 
     allEntries.forEach(entry => {
@@ -28,24 +47,12 @@ export async function getAllTags() {
 export async function getContentByTag(tag: string) {
     const normalizedSearchTag = tag.toLowerCase();
 
-    const publications = await getCollection('publications');
-    const talks = await getCollection('talks');
-    const projects = await getCollection('projects');
-    const posts = await getCollection('posts');
-    const teaching = await getCollection('teaching');
-
     const filterFn = (entry: any) => {
         const entryTags = (entry.data as any).tags || [];
         return entryTags.some((t: string) => t.toLowerCase() === normalizedSearchTag);
     };
 
-    return [
-        ...publications.filter(filterFn).map(e => ({ ...e, collection: 'publications' })),
-        ...talks.filter(filterFn).map(e => ({ ...e, collection: 'talks' })),
-        ...projects.filter(filterFn).map(e => ({ ...e, collection: 'projects' })),
-        ...posts.filter(filterFn).map(e => ({ ...e, collection: 'posts' })),
-        ...teaching.filter(filterFn).map(e => ({ ...e, collection: 'teaching' })),
-    ].sort((a, b) => {
+    return (await getActiveEntries()).filter(filterFn).sort((a, b) => {
         const dateA = new Date((a.data as any).date || 0);
         const dateB = new Date((b.data as any).date || 0);
         return dateB.getTime() - dateA.getTime();

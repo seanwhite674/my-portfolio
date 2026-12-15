@@ -1,10 +1,11 @@
 ---
+import { withBase } from "../../utils/url";
 import { getCollection } from "astro:content";
 import BaseDetail from "../../layouts/BaseDetail.astro";
 import { PAGES } from "../../config";
 
 if (PAGES.talks.isActive === false) {
-    return Astro.redirect("/404");
+    return Astro.redirect(withBase("/404"));
 }
 
 export async function getStaticPaths() {

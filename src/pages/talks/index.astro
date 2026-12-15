@@ -1,9 +1,10 @@
 ---
+import { withBase } from "../../utils/url";
 import BaseListing from "../../layouts/BaseListing.astro";
 import { PAGES } from "../../config";
 
 if (PAGES.talks.isActive === false) {
-    return Astro.redirect("/404");
+    return Astro.redirect(withBase("/404"));
 }
 ---
 

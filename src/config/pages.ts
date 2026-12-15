@@ -8,22 +8,27 @@ export const PAGES: PagesConfig = {
     },
     blog: {
         title: "Blog",
-        subtitle: "Thoughts on physics, philosophy, and music.",
+        subtitle: "Notes and writing.",
         isActive: true,
     },
+    // Hidden for now. To turn a section back on:
+    //   1. Copy src/content/<section>/_template.md to a new file (no leading "_")
+    //      and fill it in.
+    //   2. Set isActive below to true.
+    // The nav tab, pages, tags and RSS feed all follow this switch.
     publications: {
         title: "Publications",
         subtitle: "A collection of research papers and scientific articles.",
-        isActive: true,
+        isActive: false,
     },
     talks: {
         title: "Talks & Presentations",
         subtitle: "Public lectures, colloquia, and conference presentations.",
-        isActive: true,
+        isActive: false,
     },
     projects: {
-        title: "Code & Projects",
-        subtitle: "Open source contributions and technological experiments.",
+        title: "Projects",
+        subtitle: "Research code and side projects.",
         isActive: true,
     },
     teaching: {

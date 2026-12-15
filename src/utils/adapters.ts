@@ -1,4 +1,5 @@
 import type { ListingItem, DetailItem } from "../types";
+import { withBase } from "./url";
 
 function formatDate(dateValue: string | Date | undefined): string | undefined {
     if (!dateValue) return undefined;
@@ -27,6 +28,6 @@ export function getDetailItem(entry: any, collection: string): DetailItem {
     
     return {
         ...listing,
-        backHref: collection === 'posts' ? '/posts' : `/${collection}`,
+        backHref: withBase(`/${collection}`),
     };
 }

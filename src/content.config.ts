@@ -2,8 +2,11 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'zod';
 
+// All .md files except ones starting with "_" (e.g. _template.md), which are ignored.
+const ENTRY_PATTERN = "**/[^_]*.md";
+
 const publications = defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/publications" }),
+    loader: glob({ pattern: ENTRY_PATTERN, base: "./src/content/publications" }),
     schema: z.object({
         title: z.string(),
         author: z.string().optional(),
@@ -17,7 +20,7 @@ const publications = defineCollection({
 });
 
 const talks = defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/talks" }),
+    loader: glob({ pattern: ENTRY_PATTERN, base: "./src/content/talks" }),
     schema: z.object({
         title: z.string(),
         date: z.string().optional(),
@@ -30,7 +33,7 @@ const talks = defineCollection({
 });
 
 const posts = defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
+    loader: glob({ pattern: ENTRY_PATTERN, base: "./src/content/posts" }),
     schema: z.object({
         title: z.string(),
         date: z.string().optional(),
@@ -43,10 +46,11 @@ const posts = defineCollection({
 });
 
 const teaching = defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/teaching" }),
+    loader: glob({ pattern: ENTRY_PATTERN, base: "./src/content/teaching" }),
     schema: z.object({
         title: z.string(),
         institution: z.string().optional(),
+        date: z.string().optional(),
         description: z.string().optional(),
         tags: z.array(z.string()).optional(),
         external_url: z.string().url().optional(),
@@ -64,9 +68,10 @@ const bio = defineCollection({
 });
 
 const projects = defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+    loader: glob({ pattern: ENTRY_PATTERN, base: "./src/content/projects" }),
     schema: z.object({
         title: z.string(),
+        date: z.string().optional(),
         description: z.string().optional(),
         tags: z.array(z.string()).optional(),
         external_url: z.string().optional(),
